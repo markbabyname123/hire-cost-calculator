@@ -74,10 +74,30 @@ async function init() {
   document.querySelectorAll("input:not(#lead input):not(#role):not(#metro),select").forEach(el => el.addEventListener("input", calc));
   calc();
 }
+function showLeadError(m, detail) {
+  m.replaceChildren();
+  const line = document.createElement("span");
+  line.textContent = detail
+    ? ("Sorry, that could not be sent (" + detail + "). Email " + C.EMAIL + " or ")
+    : ("Sorry, that could not be sent. Email " + C.EMAIL + " or ");
+  const a = document.createElement("a");
+  a.href = "mailto:" + C.EMAIL;
+  a.textContent = "open an email draft";
+  m.append(line, a, document.createTextNode("."));
+}
+function leadPayload(f) {
+  const d = Object.fromEntries(new FormData(f));
+  delete d._gotcha;
+  delete d.website;
+  return d;
+}
 $("lead").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = e.target; if (f.website.value) return;
-  const d = Object.fromEntries(new FormData(f)), m = $("msg");
+  const f = e.target;
+  const gotcha = f.elements._gotcha || f.elements.website;
+  if (gotcha && String(gotcha.value || "").trim()) return;
+  const d = leadPayload(f), m = $("msg");
+  m.replaceChildren();
   if (!C.FORM_ENDPOINT) { mailtoLead(d); return; }
   try {
     const r = await fetch(C.FORM_ENDPOINT, {
@@ -86,16 +106,16 @@ $("lead").addEventListener("submit", async e => {
       body: JSON.stringify(d)
     });
     const body = await r.json().catch(() => ({}));
-    if (r.ok && body.ok !== false) {
+    if (r.ok && body.ok === true) {
       m.textContent = "Thanks! A recruiter will be in touch.";
       f.reset();
       calc();
       return;
     }
-    const detail = body.error || (Array.isArray(body.errors) && body.errors.map(x => x.message || x).join("; "));
-    throw new Error(detail || "bad");
+    const detail = body.error || (Array.isArray(body.errors) && body.errors.map(x => x.message || x).join("; ")) || ("status " + r.status);
+    throw new Error(detail);
   } catch (x) {
-    m.textContent = "Sorry, that failed. Please email " + C.EMAIL + ".";
+    showLeadError(m, x && x.message);
     mailtoLead(d);
   }
 });
