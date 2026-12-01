@@ -109,7 +109,7 @@ def money(v):
 
 FOOTER = """<footer>
 <p><small>Wage data: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS), {label}.
-Hiring-cost figures are editable estimates, not BLS data. This site covers U.S. roles and metro areas only.
+This site covers U.S. roles and metro areas only.
 Estimates are informational, not legal or financial advice.</small></p>
 <p><small><a href="{priv}">Privacy policy</a> · {brand}</small></p>
 </footer>"""
@@ -226,7 +226,7 @@ def main():
 <link rel="stylesheet" href="../style.css"></head><body><main>
 <p><a href="../">&larr; Calculator</a></p><h1>What does it cost to hire {e(t)}?</h1>
 <p>Nationally, the median annual wage for this role is <b>{money(nat[2])}</b>, with the middle half earning between {money(nat[1])} and {money(nat[3])} (25th-75th percentile).
-A 25% agency fee (the standard default on this site; you can edit it in the calculator) on the median salary would be about <b>{money(nat[2]*0.25)}</b>; that fee and the other hiring-cost figures on this site are editable estimates, not BLS data. Your actual costs will vary.</p>
+A 25% agency fee (the standard default on this site; you can edit it in the calculator) on the median salary would be about <b>{money(nat[2]*0.25)}</b>. Your actual costs will vary.</p>
 <p><a class="btn" href="../?role={o['c']}">Estimate your cost to hire {e(t)} &rarr;</a></p>
 <h2>Annual wages in the largest U.S. metros for this role</h2><div class="tbl"><table><tr><th>Metro area</th><th>25th pct</th><th>Median</th><th>75th pct</th></tr>{rowsh}</table></div>
 {FOOTER.format(label=e(label), priv="../privacy.html", brand="DRV Staffing")}
