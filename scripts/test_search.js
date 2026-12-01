@@ -155,15 +155,60 @@ async function runJsdom() {
   assert.equal(empty.hidden, false);
   assert.equal(empty.textContent, "No matching role");
 
+  async function waitFor(label, fn) {
+    for (let i = 0; i < 40; i++) {
+      if (fn()) return;
+      await new Promise(r => setTimeout(r, 25));
+    }
+    throw new Error("timeout waiting for " + label + " (last: " + fn() + ")");
+  }
+
+  // Role Search should apply the top match and refresh the results heading
+  role.value = "attorney";
+  role.dispatchEvent(new window.Event("input", { bubbles: true }));
+  btn.click();
+  assert.equal(role.value, "Lawyers");
+  await waitFor("lawyers heading", () => (doc.getElementById("hdr").textContent || "").startsWith("Lawyers in "));
+
   const metro = doc.getElementById("metro");
   const area = doc.getElementById("area");
+  const metroEmpty = doc.getElementById("metro-empty");
+  const hdr = doc.getElementById("hdr");
   assert.equal(metro.value, "United States (national)");
   assert.equal(area.value, "99");
+  await waitFor("national lawyers heading", () => hdr.textContent === "Lawyers in United States (national)");
+
+  // Search button applies the best metro match and updates the heading
+  metro.value = "Chicago";
+  metro.dispatchEvent(new window.Event("input", { bubbles: true }));
+  doc.getElementById("metro-search").dispatchEvent(new window.MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+  assert.equal(metro.value, "Chicago-Naperville-Elgin, IL-IN");
+  assert.equal(area.value, "16980");
+  await waitFor("chicago heading", () => hdr.textContent === "Lawyers in Chicago-Naperville-Elgin, IL-IN");
+
+  // Enter does the same
   metro.value = "dallas";
   metro.dispatchEvent(new window.Event("input", { bubbles: true }));
-  doc.getElementById("metro-search").click();
+  metro.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
   assert.equal(metro.value, "Dallas-Fort Worth-Arlington, TX");
   assert.equal(area.value, "19100");
+  await waitFor("dallas heading", () => hdr.textContent === "Lawyers in Dallas-Fort Worth-Arlington, TX");
+
+  // No match keeps the previous metro and shows a friendly message
+  metro.value = "zzzz-not-a-metro";
+  metro.dispatchEvent(new window.Event("input", { bubbles: true }));
+  doc.getElementById("metro-search").click();
+  assert.equal(metroEmpty.hidden, false);
+  assert.equal(metroEmpty.textContent, "No matching metro area");
+  assert.equal(area.value, "19100");
+  assert.equal(hdr.textContent, "Lawyers in Dallas-Fort Worth-Arlington, TX");
+
+  // Clearing the metro field returns to national and updates the heading
+  metro.value = "";
+  metro.dispatchEvent(new window.Event("input", { bubbles: true }));
+  assert.equal(area.value, "99");
+  assert.equal(metro.value, "United States (national)");
+  await waitFor("cleared to national", () => hdr.textContent === "Lawyers in United States (national)");
 
   // Form payload fields exist and Formspree endpoint is set
   assert.equal(window.CONFIG.FORM_ENDPOINT, "https://formspree.io/f/xwlogeyq");
