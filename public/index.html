@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost of Hire &amp; Salary Calculator by Role and City</title>
+<meta name="description" content="What should I pay? What does it cost to hire? Free U.S. salary and cost-of-hire calculator using Bureau of Labor Statistics wage data.">
+<link rel="canonical" href="https://markbabyname123.github.io/hire-cost-calculator/">
+<link rel="stylesheet" href="style.css"></head><body><main>
+<h1>What does it cost to hire, and what should you pay?</h1>
+<p class="mut">Pick a U.S. role and metro area. Salary ranges come from U.S. Bureau of Labor Statistics Occupational Employment and Wage Statistics (OEWS) data. Hiring-cost figures are editable estimates, not BLS data.</p>
+<div id="sample" class="warn" hidden><b>SAMPLE DATA:</b> these numbers are fake placeholders. Run scripts/build_data.py to load real BLS data.</div>
+<label for="role">Role</label><input id="role" list="roles" placeholder="Start typing, e.g. Accountants and Auditors" autocomplete="off"><datalist id="roles"></datalist>
+<label for="area">Metro area</label><select id="area"></select>
+<label for="pos">Pay position</label><select id="pos"><option value="1">Lower (25th percentile)</option><option value="2" selected>Typical (median)</option><option value="3">Competitive (75th percentile)</option><option value="4">Top of market (90th percentile)</option></select>
+<details class="card"><summary><b>Edit hiring-cost assumptions</b> (not BLS data)</summary><div class="grid">
+<div><label>Agency fee (% of salary)</label><input id="fee" type="number" value="25"></div>
+<div><label>Benefits &amp; payroll load (%)</label><input id="ben" type="number" value="30"></div>
+<div><label>HR/recruiter hours (in-house)</label><input id="hrh" type="number" value="25"></div>
+<div><label>HR hourly cost ($)</label><input id="hrr" type="number" value="45"></div>
+<div><label>Hiring-manager interview hours</label><input id="mgh" type="number" value="12"></div>
+<div><label>Manager hourly cost ($)</label><input id="mgr" type="number" value="80"></div>
+<div><label>Job ads &amp; tools ($, in-house)</label><input id="ads" type="number" value="600"></div>
+<div><label>Onboarding &amp; training (% of salary)</label><input id="onb" type="number" value="8"></div>
+<div><label>Days vacant, in-house search</label><input id="vd1" type="number" value="60"></div>
+<div><label>Days vacant, agency search</label><input id="vd2" type="number" value="35"></div>
+<div><label>Productivity lost per vacant day (%)</label><input id="plo" type="number" value="50"></div></div></details>
+<div class="card"><h2 style="margin-top:0">What should I pay?</h2><div id="note" class="warn" hidden></div>
+<div class="mut" id="hdr"></div><div class="big" id="target">-</div>
+<div class="tbl"><table id="ranges"></table></div><small>Annual wages; excludes bonuses, equity and benefits.</small></div>
+<div class="card"><h2 style="margin-top:0">What does it cost to hire?</h2><div class="grid">
+<div><div class="mut">In-house search</div><div class="big" id="c1">-</div></div><div><div class="mut">With a recruiter</div><div class="big" id="c2">-</div></div></div>
+<div class="tbl"><table id="break"></table></div><small id="loadnote"></small></div>
+<div class="card"><h2 style="margin-top:0">Talk to a recruiter</h2><p class="mut">Hiring for this role? Tell us about it and we will get back to you.</p>
+<form id="lead"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Work email" required>
+<input name="company" placeholder="Company"><input name="phone" placeholder="Phone (optional)"><textarea name="message" rows="3" placeholder="About the role and timeline"></textarea>
+<input name="website" class="hp" tabindex="-1" autocomplete="off"><input type="hidden" name="role"><input type="hidden" name="calc">
+<label style="font-weight:400"><input type="checkbox" required style="width:auto"> I agree to be contacted about this request. See the <a href="privacy.html">privacy policy</a>.</label>
+<button>Request a call</button><p id="msg"></p></form></div>
+<footer>
+<p><small id="src"></small> Hiring-cost figures are editable estimates, not BLS data. This site covers U.S. roles and metro areas only. Estimates are informational, not legal or financial advice. Actual salaries and costs vary.</p>
+<p><small><a href="privacy.html">Privacy policy</a> · DRV Staffing</small></p>
+</footer>
+</main><script src="config.js"></script><script src="app.js"></script></body></html>

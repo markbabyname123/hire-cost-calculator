@@ -1,0 +1,21 @@
+# Live site is published from the gh-pages branch (prebuilt public/ files).
+# This workflow can rebuild from BLS on demand or monthly; it does not auto-deploy,
+# because GitHub-hosted runners are sometimes blocked by BLS and a failed fetch
+# should not take the live site down.
+name: Rebuild data
+on:
+  schedule: [{cron: "0 6 1 * *"}]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install openpyxl
+      - run: python scripts/build_data.py
+        env:
+          SITE_URL: https://markbabyname123.github.io/hire-cost-calculator
+      - uses: actions/upload-artifact@v4
+        with: {name: public, path: public}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://markbabyname123.github.io/hire-cost-calculator/sitemap.xml

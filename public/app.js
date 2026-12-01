@@ -1,0 +1,62 @@
+const C = window.CONFIG || {}, $ = id => document.getElementById(id);
+const fmt = n => n == null ? "n/a" : "$" + Math.round(n).toLocaleString("en-US") + (n >= 239200 ? "+" : "");
+let occ = [], areas = [], meta = {}, cache = {}, summary = "";
+const j = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); };
+const area = async c => cache[c] || (cache[c] = await j("data/area/" + c + ".json"));
+const num = id => +$(id).value || 0;
+function rowsInto(tb, rows) {
+  tb.replaceChildren(...rows.map(r => { const tr = document.createElement("tr");
+    r.forEach(t => { const td = document.createElement("td"); td.textContent = t; tr.append(td); }); return tr; }));
+}
+async function calc() {
+  const o = occ.find(x => x.t.toLowerCase() === $("role").value.trim().toLowerCase());
+  if (!o) return;
+  let code = $("area").value, w = (await area(code).catch(() => ({})))[o.c], note = "";
+  if (!w || w[2] == null) { w = (await area("99"))[o.c]; code = "99"; note = "BLS does not publish this role for the selected metro, so national wages are shown."; }
+  if (!w) return;
+  $("note").hidden = !note; $("note").textContent = note;
+  const label = areas.find(a => a.a === code).t, idx = +$("pos").value, S = w[idx] ?? w[2];
+  $("hdr").textContent = o.t + " in " + label;
+  $("target").textContent = fmt(S) + " / year";
+  rowsInto($("ranges"), [["10th percentile", fmt(w[0])], ["25th percentile", fmt(w[1])], ["Median", fmt(w[2])], ["75th percentile", fmt(w[3])], ["90th percentile", fmt(w[4])], ["Mean", fmt(w[5])]]);
+  const ben = num("ben") / 100, onb = S * num("onb") / 100, daily = S * (1 + ben) / 260 * num("plo") / 100;
+  const hr = num("hrh") * num("hrr"), mg = num("mgh") * num("mgr"), ads = num("ads");
+  const v1 = daily * num("vd1"), v2 = daily * num("vd2"), fee = S * num("fee") / 100;
+  const t1 = hr + mg + ads + onb + v1, t2 = fee + mg + onb + v2;
+  $("c1").textContent = fmt(t1); $("c2").textContent = fmt(t2);
+  rowsInto($("break"), [["Item", "In-house", "Recruiter"], ["Agency fee", "-", fmt(fee)], ["HR / recruiter time", fmt(hr), "-"], ["Job ads & tools", fmt(ads), "-"],
+    ["Manager interview time", fmt(mg), fmt(mg)], ["Onboarding & training", fmt(onb), fmt(onb)], ["Cost of vacancy", fmt(v1), fmt(v2)], ["Total", fmt(t1), fmt(t2)]]);
+  $("loadnote").textContent = "First-year salary plus benefits load is about " + fmt(S * (1 + ben)) + ". Hiring costs exclude salary.";
+  summary = `${o.t} in ${label}; pay ${fmt(S)}; est. cost in-house ${fmt(t1)}, with recruiter ${fmt(t2)}`;
+  document.querySelector("[name=role]").value = o.t;
+  document.querySelector("[name=calc]").value = summary;
+}
+async function init() {
+  [occ, areas, meta] = await Promise.all([j("data/occupations.json"), j("data/areas.json"), j("data/meta.json")]);
+  $("roles").replaceChildren(...occ.map(o => Object.assign(document.createElement("option"), { value: o.t })));
+  $("area").replaceChildren(...areas.map(a => Object.assign(document.createElement("option"), { value: a.a, textContent: a.t })));
+  const q = new URLSearchParams(location.search), r0 = occ.find(o => o.c === q.get("role"));
+  $("role").value = r0 ? r0.t : occ[0].t;
+  if (q.get("area")) $("area").value = q.get("area");
+  $("sample").hidden = !meta.sample;
+  $("src").textContent = "Wage data: " + meta.source + ".";
+  if (C.AGENCY_FEE != null) $("fee").value = C.AGENCY_FEE;
+  document.querySelectorAll("input:not(#lead input),select").forEach(el => el.addEventListener("input", calc));
+  calc();
+}
+$("lead").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target; if (f.website.value) return;
+  const d = Object.fromEntries(new FormData(f)), m = $("msg");
+  if (C.FORM_ENDPOINT) {
+    try {
+      const r = await fetch(C.FORM_ENDPOINT, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(d) });
+      if (!r.ok) throw new Error("bad");
+      m.textContent = "Thanks! A recruiter will be in touch."; f.reset();
+    } catch (x) { m.textContent = "Sorry, that failed. Please email " + C.EMAIL + "."; }
+  } else {
+    location.href = "mailto:" + C.EMAIL + "?subject=" + encodeURIComponent("Hiring inquiry: " + d.role) +
+      "&body=" + encodeURIComponent(d.message + "\n\n" + d.name + ", " + d.company + ", " + d.phone + "\n" + d.calc);
+  }
+});
+init();

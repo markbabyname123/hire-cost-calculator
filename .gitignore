@@ -1,0 +1,4 @@
+data/oesm.zip
+data/oesm*.zip
+scripts/__pycache__/
+.DS_Store
