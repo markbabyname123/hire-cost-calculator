@@ -2,9 +2,12 @@
 <title>Cost of Hire &amp; Salary Calculator by Role and City</title>
 <meta name="description" content="What should I pay? What does it cost to hire? Free U.S. salary and cost-of-hire calculator using Bureau of Labor Statistics wage data.">
 <link rel="canonical" href="https://markbabyname123.github.io/hire-cost-calculator/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="style.css"></head><body><main>
 <h1>What does it cost to hire, and what should you pay?</h1>
 <p class="mut">Pick a U.S. role and metro area. Salary ranges come from U.S. Bureau of Labor Statistics Occupational Employment and Wage Statistics (OEWS) data. Hiring-cost figures are editable estimates, not BLS data.</p>
+<p class="mut popular-roles">Popular roles: <a href="role/lawyers-23-1011.html">Lawyers</a> · <a href="role/paralegals-and-legal-assistants-23-2011.html">Paralegals and Legal Assistants</a></p>
 <div id="sample" class="warn" hidden><b>SAMPLE DATA:</b> these numbers are fake placeholders. Run scripts/build_data.py to load real BLS data.</div>
 <label for="role">Role</label>
 <div class="typeahead">
@@ -41,15 +44,333 @@
 <div class="card"><h2 style="margin-top:0">What should I pay?</h2><div id="note" class="warn" hidden></div>
 <div class="mut" id="hdr"></div><div class="big" id="target">-</div>
 <div class="tbl"><table id="ranges"></table></div><small>Annual wages; excludes bonuses, equity and benefits.</small></div>
-<div class="card"><h2 style="margin-top:0">What does it cost to hire?</h2><div class="grid">
-<div><div class="mut">In-house search</div><div class="big" id="c1">-</div></div><div><div class="mut">With a recruiter</div><div class="big" id="c2">-</div></div></div>
-<div class="tbl"><table id="break"></table></div><small id="loadnote"></small></div>
 <div class="card"><h2 style="margin-top:0">Talk to a recruiter</h2><p class="mut">Hiring for this role? Tell us about it and we will get back to you.</p>
-<form id="lead"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Work email" required>
-<input name="company" placeholder="Company"><input name="phone" placeholder="Phone (optional)"><textarea name="message" rows="3" placeholder="About the role and timeline"></textarea>
-<input name="website" class="hp" tabindex="-1" autocomplete="off"><input type="hidden" name="role"><input type="hidden" name="metro"><input type="hidden" name="estimate">
-<label style="font-weight:400"><input type="checkbox" name="consent" value="yes" required style="width:auto"> I agree to be contacted about this request. See the <a href="privacy.html">privacy policy</a>.</label>
-<button>Request a call</button><p id="msg"></p></form></div>
+<form id="lead">
+<label for="lead-name">Your name</label>
+<input id="lead-name" name="name" autocomplete="name" required>
+<label for="lead-email">Work email</label>
+<input id="lead-email" name="email" type="email" autocomplete="email" required>
+<label for="lead-company">Company</label>
+<input id="lead-company" name="company" autocomplete="organization">
+<label for="lead-phone">Phone (optional)</label>
+<input id="lead-phone" name="phone" type="tel" autocomplete="tel">
+<label for="lead-message">About the role and timeline</label>
+<textarea id="lead-message" name="message" rows="3"></textarea>
+<div class="hp" aria-hidden="true"><label for="lead-website">Website</label><input id="lead-website" name="website" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="role"><input type="hidden" name="metro"><input type="hidden" name="estimate">
+<label for="lead-consent" style="font-weight:400"><input id="lead-consent" type="checkbox" name="consent" value="yes" required style="width:auto"> I agree to be contacted about this request. See the <a href="privacy.html">privacy policy</a>.</label>
+<button type="submit">Request a call</button><p id="msg"></p></form></div>
+<!-- BEGIN ROLE LINKS -->
+<section id="roles" class="role-dir">
+<h2>Browse hiring costs by role</h2>
+<p class="mut">Open a role page for national pay ranges and a link back to the calculator. These links work without JavaScript.</p>
+<h3>Management</h3>
+<ul class="role-cols">
+<li><a href="role/administrative-services-managers-11-3012.html">Administrative Services Managers</a></li>
+<li><a href="role/advertising-and-promotions-managers-11-2011.html">Advertising and Promotions Managers</a></li>
+<li><a href="role/architectural-and-engineering-managers-11-9041.html">Architectural and Engineering Managers</a></li>
+<li><a href="role/chief-executives-11-1011.html">Chief Executives</a></li>
+<li><a href="role/compensation-and-benefits-managers-11-3111.html">Compensation and Benefits Managers</a></li>
+<li><a href="role/computer-and-information-systems-managers-11-3021.html">Computer and Information Systems Managers</a></li>
+<li><a href="role/construction-managers-11-9021.html">Construction Managers</a></li>
+<li><a href="role/education-administrators-all-other-11-9039.html">Education Administrators, All Other</a></li>
+<li><a href="role/education-administrators-kindergarten-through-secondary-11-9032.html">Education Administrators, Kindergarten through Secondary</a></li>
+<li><a href="role/education-administrators-postsecondary-11-9033.html">Education Administrators, Postsecondary</a></li>
+<li><a href="role/education-and-childcare-administrators-preschool-and-daycare-11-9031.html">Education and Childcare Administrators, Preschool and Daycare</a></li>
+<li><a href="role/emergency-management-directors-11-9161.html">Emergency Management Directors</a></li>
+<li><a href="role/entertainment-and-recreation-managers-except-gambling-11-9072.html">Entertainment and Recreation Managers, Except Gambling</a></li>
+<li><a href="role/facilities-managers-11-3013.html">Facilities Managers</a></li>
+<li><a href="role/farmers-ranchers-and-other-agricultural-managers-11-9013.html">Farmers, Ranchers, and Other Agricultural Managers</a></li>
+<li><a href="role/financial-managers-11-3031.html">Financial Managers</a></li>
+<li><a href="role/food-service-managers-11-9051.html">Food Service Managers</a></li>
+<li><a href="role/fundraising-managers-11-2033.html">Fundraising Managers</a></li>
+<li><a href="role/funeral-home-managers-11-9171.html">Funeral Home Managers</a></li>
+<li><a href="role/gambling-managers-11-9071.html">Gambling Managers</a></li>
+<li><a href="role/general-and-operations-managers-11-1021.html">General and Operations Managers</a></li>
+<li><a href="role/human-resources-managers-11-3121.html">Human Resources Managers</a></li>
+<li><a href="role/industrial-production-managers-11-3051.html">Industrial Production Managers</a></li>
+<li><a href="role/lodging-managers-11-9081.html">Lodging Managers</a></li>
+<li><a href="role/managers-all-other-11-9199.html">Managers, All Other</a></li>
+<li><a href="role/marketing-managers-11-2021.html">Marketing Managers</a></li>
+<li><a href="role/medical-and-health-services-managers-11-9111.html">Medical and Health Services Managers</a></li>
+<li><a href="role/natural-sciences-managers-11-9121.html">Natural Sciences Managers</a></li>
+<li><a href="role/personal-service-managers-all-other-11-9179.html">Personal Service Managers, All Other</a></li>
+<li><a href="role/postmasters-and-mail-superintendents-11-9131.html">Postmasters and Mail Superintendents</a></li>
+<li><a href="role/property-real-estate-and-community-association-managers-11-9141.html">Property, Real Estate, and Community Association Managers</a></li>
+<li><a href="role/public-relations-managers-11-2032.html">Public Relations Managers</a></li>
+<li><a href="role/purchasing-managers-11-3061.html">Purchasing Managers</a></li>
+<li><a href="role/sales-managers-11-2022.html">Sales Managers</a></li>
+<li><a href="role/social-and-community-service-managers-11-9151.html">Social and Community Service Managers</a></li>
+<li><a href="role/training-and-development-managers-11-3131.html">Training and Development Managers</a></li>
+<li><a href="role/transportation-storage-and-distribution-managers-11-3071.html">Transportation, Storage, and Distribution Managers</a></li>
+</ul>
+<h3>Business and financial operations</h3>
+<ul class="role-cols">
+<li><a href="role/accountants-and-auditors-13-2011.html">Accountants and Auditors</a></li>
+<li><a href="role/agents-and-business-managers-of-artists-performers-and-athletes-13-1011.html">Agents and Business Managers of Artists, Performers, and Athletes</a></li>
+<li><a href="role/budget-analysts-13-2031.html">Budget Analysts</a></li>
+<li><a href="role/business-operations-specialists-all-other-13-1199.html">Business Operations Specialists, All Other</a></li>
+<li><a href="role/buyers-and-purchasing-agents-13-1020.html">Buyers and Purchasing Agents</a></li>
+<li><a href="role/claims-adjusters-examiners-and-investigators-13-1031.html">Claims Adjusters, Examiners, and Investigators</a></li>
+<li><a href="role/compensation-benefits-and-job-analysis-specialists-13-1141.html">Compensation, Benefits, and Job Analysis Specialists</a></li>
+<li><a href="role/compliance-officers-13-1041.html">Compliance Officers</a></li>
+<li><a href="role/cost-estimators-13-1051.html">Cost Estimators</a></li>
+<li><a href="role/credit-analysts-13-2041.html">Credit Analysts</a></li>
+<li><a href="role/credit-counselors-13-2071.html">Credit Counselors</a></li>
+<li><a href="role/farm-labor-contractors-13-1074.html">Farm Labor Contractors</a></li>
+<li><a href="role/financial-and-investment-analysts-13-2051.html">Financial and Investment Analysts</a></li>
+<li><a href="role/financial-examiners-13-2061.html">Financial Examiners</a></li>
+<li><a href="role/financial-risk-specialists-13-2054.html">Financial Risk Specialists</a></li>
+<li><a href="role/financial-specialists-all-other-13-2099.html">Financial Specialists, All Other</a></li>
+<li><a href="role/fundraisers-13-1131.html">Fundraisers</a></li>
+<li><a href="role/human-resources-specialists-13-1071.html">Human Resources Specialists</a></li>
+<li><a href="role/insurance-appraisers-auto-damage-13-1032.html">Insurance Appraisers, Auto Damage</a></li>
+<li><a href="role/insurance-underwriters-13-2053.html">Insurance Underwriters</a></li>
+<li><a href="role/labor-relations-specialists-13-1075.html">Labor Relations Specialists</a></li>
+<li><a href="role/loan-officers-13-2072.html">Loan Officers</a></li>
+<li><a href="role/logisticians-13-1081.html">Logisticians</a></li>
+<li><a href="role/management-analysts-13-1111.html">Management Analysts</a></li>
+<li><a href="role/market-research-analysts-and-marketing-specialists-13-1161.html">Market Research Analysts and Marketing Specialists</a></li>
+<li><a href="role/meeting-convention-and-event-planners-13-1121.html">Meeting, Convention, and Event Planners</a></li>
+<li><a href="role/personal-financial-advisors-13-2052.html">Personal Financial Advisors</a></li>
+<li><a href="role/project-management-specialists-13-1082.html">Project Management Specialists</a></li>
+<li><a href="role/property-appraisers-and-assessors-13-2020.html">Property Appraisers and Assessors</a></li>
+<li><a href="role/tax-examiners-and-collectors-and-revenue-agents-13-2081.html">Tax Examiners and Collectors, and Revenue Agents</a></li>
+<li><a href="role/tax-preparers-13-2082.html">Tax Preparers</a></li>
+<li><a href="role/training-and-development-specialists-13-1151.html">Training and Development Specialists</a></li>
+</ul>
+<h3>Computer and mathematical</h3>
+<ul class="role-cols">
+<li><a href="role/actuaries-15-2011.html">Actuaries</a></li>
+<li><a href="role/computer-and-information-research-scientists-15-1221.html">Computer and Information Research Scientists</a></li>
+<li><a href="role/computer-network-architects-15-1241.html">Computer Network Architects</a></li>
+<li><a href="role/computer-network-support-specialists-15-1231.html">Computer Network Support Specialists</a></li>
+<li><a href="role/computer-occupations-all-other-15-1299.html">Computer Occupations, All Other</a></li>
+<li><a href="role/computer-programmers-15-1251.html">Computer Programmers</a></li>
+<li><a href="role/computer-systems-analysts-15-1211.html">Computer Systems Analysts</a></li>
+<li><a href="role/computer-user-support-specialists-15-1232.html">Computer User Support Specialists</a></li>
+<li><a href="role/data-scientists-15-2051.html">Data Scientists</a></li>
+<li><a href="role/database-administrators-15-1242.html">Database Administrators</a></li>
+<li><a href="role/database-architects-15-1243.html">Database Architects</a></li>
+<li><a href="role/information-security-analysts-15-1212.html">Information Security Analysts</a></li>
+<li><a href="role/mathematical-science-occupations-all-other-15-2099.html">Mathematical Science Occupations, All Other</a></li>
+<li><a href="role/mathematicians-15-2021.html">Mathematicians</a></li>
+<li><a href="role/network-and-computer-systems-administrators-15-1244.html">Network and Computer Systems Administrators</a></li>
+<li><a href="role/operations-research-analysts-15-2031.html">Operations Research Analysts</a></li>
+<li><a href="role/software-developers-15-1252.html">Software Developers</a></li>
+<li><a href="role/software-quality-assurance-analysts-and-testers-15-1253.html">Software Quality Assurance Analysts and Testers</a></li>
+<li><a href="role/statisticians-15-2041.html">Statisticians</a></li>
+<li><a href="role/web-and-digital-interface-designers-15-1255.html">Web and Digital Interface Designers</a></li>
+<li><a href="role/web-developers-15-1254.html">Web Developers</a></li>
+</ul>
+<h3>Architecture and engineering</h3>
+<ul class="role-cols">
+<li><a href="role/aerospace-engineering-and-operations-technologists-and-technicians-17-3021.html">Aerospace Engineering and Operations Technologists and Technicians</a></li>
+<li><a href="role/aerospace-engineers-17-2011.html">Aerospace Engineers</a></li>
+<li><a href="role/agricultural-engineers-17-2021.html">Agricultural Engineers</a></li>
+<li><a href="role/architects-except-landscape-and-naval-17-1011.html">Architects, Except Landscape and Naval</a></li>
+<li><a href="role/architectural-and-civil-drafters-17-3011.html">Architectural and Civil Drafters</a></li>
+<li><a href="role/bioengineers-and-biomedical-engineers-17-2031.html">Bioengineers and Biomedical Engineers</a></li>
+<li><a href="role/calibration-technologists-and-technicians-17-3028.html">Calibration Technologists and Technicians</a></li>
+<li><a href="role/cartographers-and-photogrammetrists-17-1021.html">Cartographers and Photogrammetrists</a></li>
+<li><a href="role/chemical-engineers-17-2041.html">Chemical Engineers</a></li>
+<li><a href="role/civil-engineering-technologists-and-technicians-17-3022.html">Civil Engineering Technologists and Technicians</a></li>
+<li><a href="role/civil-engineers-17-2051.html">Civil Engineers</a></li>
+<li><a href="role/computer-hardware-engineers-17-2061.html">Computer Hardware Engineers</a></li>
+<li><a href="role/drafters-all-other-17-3019.html">Drafters, All Other</a></li>
+<li><a href="role/electrical-and-electronic-engineering-technologists-and-technicians-17-3023.html">Electrical and Electronic Engineering Technologists and Technicians</a></li>
+<li><a href="role/electrical-and-electronics-drafters-17-3012.html">Electrical and Electronics Drafters</a></li>
+<li><a href="role/electrical-engineers-17-2071.html">Electrical Engineers</a></li>
+<li><a href="role/electro-mechanical-and-mechatronics-technologists-and-technicians-17-3024.html">Electro-Mechanical and Mechatronics Technologists and Technicians</a></li>
+<li><a href="role/electronics-engineers-except-computer-17-2072.html">Electronics Engineers, Except Computer</a></li>
+<li><a href="role/engineering-technologists-and-technicians-except-drafters-all-other-17-3029.html">Engineering Technologists and Technicians, Except Drafters, All Other</a></li>
+<li><a href="role/engineers-all-other-17-2199.html">Engineers, All Other</a></li>
+<li><a href="role/environmental-engineering-technologists-and-technicians-17-3025.html">Environmental Engineering Technologists and Technicians</a></li>
+<li><a href="role/environmental-engineers-17-2081.html">Environmental Engineers</a></li>
+<li><a href="role/health-and-safety-engineers-except-mining-safety-engineers-and-inspectors-17-2111.html">Health and Safety Engineers, Except Mining Safety Engineers and Inspectors</a></li>
+<li><a href="role/industrial-engineering-technologists-and-technicians-17-3026.html">Industrial Engineering Technologists and Technicians</a></li>
+<li><a href="role/industrial-engineers-17-2112.html">Industrial Engineers</a></li>
+<li><a href="role/landscape-architects-17-1012.html">Landscape Architects</a></li>
+<li><a href="role/marine-engineers-and-naval-architects-17-2121.html">Marine Engineers and Naval Architects</a></li>
+<li><a href="role/materials-engineers-17-2131.html">Materials Engineers</a></li>
+<li><a href="role/mechanical-drafters-17-3013.html">Mechanical Drafters</a></li>
+<li><a href="role/mechanical-engineering-technologists-and-technicians-17-3027.html">Mechanical Engineering Technologists and Technicians</a></li>
+<li><a href="role/mechanical-engineers-17-2141.html">Mechanical Engineers</a></li>
+<li><a href="role/mining-and-geological-engineers-including-mining-safety-engineers-17-2151.html">Mining and Geological Engineers, Including Mining Safety Engineers</a></li>
+<li><a href="role/nuclear-engineers-17-2161.html">Nuclear Engineers</a></li>
+<li><a href="role/petroleum-engineers-17-2171.html">Petroleum Engineers</a></li>
+<li><a href="role/surveying-and-mapping-technicians-17-3031.html">Surveying and Mapping Technicians</a></li>
+<li><a href="role/surveyors-17-1022.html">Surveyors</a></li>
+</ul>
+<h3>Legal</h3>
+<ul class="role-cols">
+<li><a href="role/administrative-law-judges-adjudicators-and-hearing-officers-23-1021.html">Administrative Law Judges, Adjudicators, and Hearing Officers</a></li>
+<li><a href="role/arbitrators-mediators-and-conciliators-23-1022.html">Arbitrators, Mediators, and Conciliators</a></li>
+<li><a href="role/judges-magistrate-judges-and-magistrates-23-1023.html">Judges, Magistrate Judges, and Magistrates</a></li>
+<li><a href="role/judicial-law-clerks-23-1012.html">Judicial Law Clerks</a></li>
+<li><a href="role/lawyers-23-1011.html">Lawyers</a></li>
+<li><a href="role/legal-support-workers-all-other-23-2099.html">Legal Support Workers, All Other</a></li>
+<li><a href="role/paralegals-and-legal-assistants-23-2011.html">Paralegals and Legal Assistants</a></li>
+<li><a href="role/title-examiners-abstractors-and-searchers-23-2093.html">Title Examiners, Abstractors, and Searchers</a></li>
+</ul>
+<h3>Healthcare practitioners and technical</h3>
+<ul class="role-cols">
+<li><a href="role/acupuncturists-29-1291.html">Acupuncturists</a></li>
+<li><a href="role/anesthesiologists-29-1211.html">Anesthesiologists</a></li>
+<li><a href="role/athletic-trainers-29-9091.html">Athletic Trainers</a></li>
+<li><a href="role/audiologists-29-1181.html">Audiologists</a></li>
+<li><a href="role/cardiologists-29-1212.html">Cardiologists</a></li>
+<li><a href="role/cardiovascular-technologists-and-technicians-29-2031.html">Cardiovascular Technologists and Technicians</a></li>
+<li><a href="role/chiropractors-29-1011.html">Chiropractors</a></li>
+<li><a href="role/clinical-laboratory-technologists-and-technicians-29-2010.html">Clinical Laboratory Technologists and Technicians</a></li>
+<li><a href="role/dental-hygienists-29-1292.html">Dental Hygienists</a></li>
+<li><a href="role/dentists-all-other-specialists-29-1029.html">Dentists, All Other Specialists</a></li>
+<li><a href="role/dentists-general-29-1021.html">Dentists, General</a></li>
+<li><a href="role/dermatologists-29-1213.html">Dermatologists</a></li>
+<li><a href="role/diagnostic-medical-sonographers-29-2032.html">Diagnostic Medical Sonographers</a></li>
+<li><a href="role/dietetic-technicians-29-2051.html">Dietetic Technicians</a></li>
+<li><a href="role/dietitians-and-nutritionists-29-1031.html">Dietitians and Nutritionists</a></li>
+<li><a href="role/emergency-medical-technicians-29-2042.html">Emergency Medical Technicians</a></li>
+<li><a href="role/emergency-medicine-physicians-29-1214.html">Emergency Medicine Physicians</a></li>
+<li><a href="role/exercise-physiologists-29-1128.html">Exercise Physiologists</a></li>
+<li><a href="role/family-medicine-physicians-29-1215.html">Family Medicine Physicians</a></li>
+<li><a href="role/general-internal-medicine-physicians-29-1216.html">General Internal Medicine Physicians</a></li>
+<li><a href="role/genetic-counselors-29-9092.html">Genetic Counselors</a></li>
+<li><a href="role/health-information-technologists-and-medical-registrars-29-9021.html">Health Information Technologists and Medical Registrars</a></li>
+<li><a href="role/health-technologists-and-technicians-all-other-29-2099.html">Health Technologists and Technicians, All Other</a></li>
+<li><a href="role/healthcare-diagnosing-or-treating-practitioners-all-other-29-1299.html">Healthcare Diagnosing or Treating Practitioners, All Other</a></li>
+<li><a href="role/healthcare-practitioners-and-technical-workers-all-other-29-9099.html">Healthcare Practitioners and Technical Workers, All Other</a></li>
+<li><a href="role/hearing-aid-specialists-29-2092.html">Hearing Aid Specialists</a></li>
+<li><a href="role/licensed-practical-and-licensed-vocational-nurses-29-2061.html">Licensed Practical and Licensed Vocational Nurses</a></li>
+<li><a href="role/magnetic-resonance-imaging-technologists-29-2035.html">Magnetic Resonance Imaging Technologists</a></li>
+<li><a href="role/medical-dosimetrists-29-2036.html">Medical Dosimetrists</a></li>
+<li><a href="role/medical-records-specialists-29-2072.html">Medical Records Specialists</a></li>
+<li><a href="role/neurologists-29-1217.html">Neurologists</a></li>
+<li><a href="role/nuclear-medicine-technologists-29-2033.html">Nuclear Medicine Technologists</a></li>
+<li><a href="role/nurse-anesthetists-29-1151.html">Nurse Anesthetists</a></li>
+<li><a href="role/nurse-midwives-29-1161.html">Nurse Midwives</a></li>
+<li><a href="role/nurse-practitioners-29-1171.html">Nurse Practitioners</a></li>
+<li><a href="role/obstetricians-and-gynecologists-29-1218.html">Obstetricians and Gynecologists</a></li>
+<li><a href="role/occupational-therapists-29-1122.html">Occupational Therapists</a></li>
+<li><a href="role/ophthalmic-medical-technicians-29-2057.html">Ophthalmic Medical Technicians</a></li>
+<li><a href="role/ophthalmologists-except-pediatric-29-1241.html">Ophthalmologists, Except Pediatric</a></li>
+<li><a href="role/opticians-dispensing-29-2081.html">Opticians, Dispensing</a></li>
+<li><a href="role/optometrists-29-1041.html">Optometrists</a></li>
+<li><a href="role/oral-and-maxillofacial-surgeons-29-1022.html">Oral and Maxillofacial Surgeons</a></li>
+<li><a href="role/orthodontists-29-1023.html">Orthodontists</a></li>
+<li><a href="role/orthopedic-surgeons-except-pediatric-29-1242.html">Orthopedic Surgeons, Except Pediatric</a></li>
+<li><a href="role/orthotists-and-prosthetists-29-2091.html">Orthotists and Prosthetists</a></li>
+<li><a href="role/paramedics-29-2043.html">Paramedics</a></li>
+<li><a href="role/pediatric-surgeons-29-1243.html">Pediatric Surgeons</a></li>
+<li><a href="role/pediatricians-general-29-1221.html">Pediatricians, General</a></li>
+<li><a href="role/pharmacists-29-1051.html">Pharmacists</a></li>
+<li><a href="role/pharmacy-technicians-29-2052.html">Pharmacy Technicians</a></li>
+<li><a href="role/physical-therapists-29-1123.html">Physical Therapists</a></li>
+<li><a href="role/physician-assistants-29-1071.html">Physician Assistants</a></li>
+<li><a href="role/physicians-all-other-29-1229.html">Physicians, All Other</a></li>
+<li><a href="role/physicians-pathologists-29-1222.html">Physicians, Pathologists</a></li>
+<li><a href="role/podiatrists-29-1081.html">Podiatrists</a></li>
+<li><a href="role/prosthodontists-29-1024.html">Prosthodontists</a></li>
+<li><a href="role/psychiatric-technicians-29-2053.html">Psychiatric Technicians</a></li>
+<li><a href="role/psychiatrists-29-1223.html">Psychiatrists</a></li>
+<li><a href="role/radiation-therapists-29-1124.html">Radiation Therapists</a></li>
+<li><a href="role/radiologic-technologists-and-technicians-29-2034.html">Radiologic Technologists and Technicians</a></li>
+<li><a href="role/radiologists-29-1224.html">Radiologists</a></li>
+<li><a href="role/recreational-therapists-29-1125.html">Recreational Therapists</a></li>
+<li><a href="role/registered-nurses-29-1141.html">Registered Nurses</a></li>
+<li><a href="role/respiratory-therapists-29-1126.html">Respiratory Therapists</a></li>
+<li><a href="role/speech-language-pathologists-29-1127.html">Speech-Language Pathologists</a></li>
+<li><a href="role/surgeons-all-other-29-1249.html">Surgeons, All Other</a></li>
+<li><a href="role/surgical-assistants-29-9093.html">Surgical Assistants</a></li>
+<li><a href="role/surgical-technologists-29-2055.html">Surgical Technologists</a></li>
+<li><a href="role/therapists-all-other-29-1129.html">Therapists, All Other</a></li>
+<li><a href="role/veterinarians-29-1131.html">Veterinarians</a></li>
+<li><a href="role/veterinary-technologists-and-technicians-29-2056.html">Veterinary Technologists and Technicians</a></li>
+</ul>
+<h3>Sales and related</h3>
+<ul class="role-cols">
+<li><a href="role/advertising-sales-agents-41-3011.html">Advertising Sales Agents</a></li>
+<li><a href="role/cashiers-41-2011.html">Cashiers</a></li>
+<li><a href="role/counter-and-rental-clerks-41-2021.html">Counter and Rental Clerks</a></li>
+<li><a href="role/demonstrators-and-product-promoters-41-9011.html">Demonstrators and Product Promoters</a></li>
+<li><a href="role/door-to-door-sales-workers-news-and-street-vendors-and-related-workers-41-9091.html">Door-to-Door Sales Workers, News and Street Vendors, and Related Workers</a></li>
+<li><a href="role/first-line-supervisors-of-non-retail-sales-workers-41-1012.html">First-Line Supervisors of Non-Retail Sales Workers</a></li>
+<li><a href="role/first-line-supervisors-of-retail-sales-workers-41-1011.html">First-Line Supervisors of Retail Sales Workers</a></li>
+<li><a href="role/gambling-change-persons-and-booth-cashiers-41-2012.html">Gambling Change Persons and Booth Cashiers</a></li>
+<li><a href="role/insurance-sales-agents-41-3021.html">Insurance Sales Agents</a></li>
+<li><a href="role/models-41-9012.html">Models</a></li>
+<li><a href="role/parts-salespersons-41-2022.html">Parts Salespersons</a></li>
+<li><a href="role/real-estate-brokers-41-9021.html">Real Estate Brokers</a></li>
+<li><a href="role/real-estate-sales-agents-41-9022.html">Real Estate Sales Agents</a></li>
+<li><a href="role/retail-salespersons-41-2031.html">Retail Salespersons</a></li>
+<li><a href="role/sales-and-related-workers-all-other-41-9099.html">Sales and Related Workers, All Other</a></li>
+<li><a href="role/sales-engineers-41-9031.html">Sales Engineers</a></li>
+<li><a href="role/sales-representatives-of-services-except-advertising-insurance-financial-services-and-travel-41-3091.html">Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel</a></li>
+<li><a href="role/sales-representatives-wholesale-and-manufacturing-except-technical-and-scientific-products-41-4012.html">Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products</a></li>
+<li><a href="role/sales-representatives-wholesale-and-manufacturing-technical-and-scientific-products-41-4011.html">Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products</a></li>
+<li><a href="role/securities-commodities-and-financial-services-sales-agents-41-3031.html">Securities, Commodities, and Financial Services Sales Agents</a></li>
+<li><a href="role/telemarketers-41-9041.html">Telemarketers</a></li>
+<li><a href="role/travel-agents-41-3041.html">Travel Agents</a></li>
+</ul>
+<h3>Office and administrative support</h3>
+<ul class="role-cols">
+<li><a href="role/bill-and-account-collectors-43-3011.html">Bill and Account Collectors</a></li>
+<li><a href="role/billing-and-posting-clerks-43-3021.html">Billing and Posting Clerks</a></li>
+<li><a href="role/bookkeeping-accounting-and-auditing-clerks-43-3031.html">Bookkeeping, Accounting, and Auditing Clerks</a></li>
+<li><a href="role/brokerage-clerks-43-4011.html">Brokerage Clerks</a></li>
+<li><a href="role/cargo-and-freight-agents-43-5011.html">Cargo and Freight Agents</a></li>
+<li><a href="role/communications-equipment-operators-all-other-43-2099.html">Communications Equipment Operators, All Other</a></li>
+<li><a href="role/correspondence-clerks-43-4021.html">Correspondence Clerks</a></li>
+<li><a href="role/couriers-and-messengers-43-5021.html">Couriers and Messengers</a></li>
+<li><a href="role/court-municipal-and-license-clerks-43-4031.html">Court, Municipal, and License Clerks</a></li>
+<li><a href="role/credit-authorizers-checkers-and-clerks-43-4041.html">Credit Authorizers, Checkers, and Clerks</a></li>
+<li><a href="role/customer-service-representatives-43-4051.html">Customer Service Representatives</a></li>
+<li><a href="role/data-entry-keyers-43-9021.html">Data Entry Keyers</a></li>
+<li><a href="role/desktop-publishers-43-9031.html">Desktop Publishers</a></li>
+<li><a href="role/dispatchers-except-police-fire-and-ambulance-43-5032.html">Dispatchers, Except Police, Fire, and Ambulance</a></li>
+<li><a href="role/eligibility-interviewers-government-programs-43-4061.html">Eligibility Interviewers, Government Programs</a></li>
+<li><a href="role/executive-secretaries-and-executive-administrative-assistants-43-6011.html">Executive Secretaries and Executive Administrative Assistants</a></li>
+<li><a href="role/file-clerks-43-4071.html">File Clerks</a></li>
+<li><a href="role/financial-clerks-all-other-43-3099.html">Financial Clerks, All Other</a></li>
+<li><a href="role/first-line-supervisors-of-office-and-administrative-support-workers-43-1011.html">First-Line Supervisors of Office and Administrative Support Workers</a></li>
+<li><a href="role/gambling-cage-workers-43-3041.html">Gambling Cage Workers</a></li>
+<li><a href="role/hotel-motel-and-resort-desk-clerks-43-4081.html">Hotel, Motel, and Resort Desk Clerks</a></li>
+<li><a href="role/human-resources-assistants-except-payroll-and-timekeeping-43-4161.html">Human Resources Assistants, Except Payroll and Timekeeping</a></li>
+<li><a href="role/information-and-record-clerks-all-other-43-4199.html">Information and Record Clerks, All Other</a></li>
+<li><a href="role/insurance-claims-and-policy-processing-clerks-43-9041.html">Insurance Claims and Policy Processing Clerks</a></li>
+<li><a href="role/interviewers-except-eligibility-and-loan-43-4111.html">Interviewers, Except Eligibility and Loan</a></li>
+<li><a href="role/legal-secretaries-and-administrative-assistants-43-6012.html">Legal Secretaries and Administrative Assistants</a></li>
+<li><a href="role/library-assistants-clerical-43-4121.html">Library Assistants, Clerical</a></li>
+<li><a href="role/loan-interviewers-and-clerks-43-4131.html">Loan Interviewers and Clerks</a></li>
+<li><a href="role/mail-clerks-and-mail-machine-operators-except-postal-service-43-9051.html">Mail Clerks and Mail Machine Operators, Except Postal Service</a></li>
+<li><a href="role/medical-secretaries-and-administrative-assistants-43-6013.html">Medical Secretaries and Administrative Assistants</a></li>
+<li><a href="role/meter-readers-utilities-43-5041.html">Meter Readers, Utilities</a></li>
+<li><a href="role/new-accounts-clerks-43-4141.html">New Accounts Clerks</a></li>
+<li><a href="role/office-and-administrative-support-workers-all-other-43-9199.html">Office and Administrative Support Workers, All Other</a></li>
+<li><a href="role/office-clerks-general-43-9061.html">Office Clerks, General</a></li>
+<li><a href="role/office-machine-operators-except-computer-43-9071.html">Office Machine Operators, Except Computer</a></li>
+<li><a href="role/order-clerks-43-4151.html">Order Clerks</a></li>
+<li><a href="role/payroll-and-timekeeping-clerks-43-3051.html">Payroll and Timekeeping Clerks</a></li>
+<li><a href="role/postal-service-clerks-43-5051.html">Postal Service Clerks</a></li>
+<li><a href="role/postal-service-mail-carriers-43-5052.html">Postal Service Mail Carriers</a></li>
+<li><a href="role/postal-service-mail-sorters-processors-and-processing-machine-operators-43-5053.html">Postal Service Mail Sorters, Processors, and Processing Machine Operators</a></li>
+<li><a href="role/procurement-clerks-43-3061.html">Procurement Clerks</a></li>
+<li><a href="role/production-planning-and-expediting-clerks-43-5061.html">Production, Planning, and Expediting Clerks</a></li>
+<li><a href="role/proofreaders-and-copy-markers-43-9081.html">Proofreaders and Copy Markers</a></li>
+<li><a href="role/public-safety-telecommunicators-43-5031.html">Public Safety Telecommunicators</a></li>
+<li><a href="role/receptionists-and-information-clerks-43-4171.html">Receptionists and Information Clerks</a></li>
+<li><a href="role/reservation-and-transportation-ticket-agents-and-travel-clerks-43-4181.html">Reservation and Transportation Ticket Agents and Travel Clerks</a></li>
+<li><a href="role/secretaries-and-administrative-assistants-except-legal-medical-and-executive-43-6014.html">Secretaries and Administrative Assistants, Except Legal, Medical, and Executive</a></li>
+<li><a href="role/shipping-receiving-and-inventory-clerks-43-5071.html">Shipping, Receiving, and Inventory Clerks</a></li>
+<li><a href="role/statistical-assistants-43-9111.html">Statistical Assistants</a></li>
+<li><a href="role/switchboard-operators-including-answering-service-43-2011.html">Switchboard Operators, Including Answering Service</a></li>
+<li><a href="role/telephone-operators-43-2021.html">Telephone Operators</a></li>
+<li><a href="role/tellers-43-3071.html">Tellers</a></li>
+<li><a href="role/weighers-measurers-checkers-and-samplers-recordkeeping-43-5111.html">Weighers, Measurers, Checkers, and Samplers, Recordkeeping</a></li>
+<li><a href="role/word-processors-and-typists-43-9022.html">Word Processors and Typists</a></li>
+</ul>
+</section>
+<!-- END ROLE LINKS -->
 <footer>
 <p><small id="src"></small> Hiring-cost figures are editable estimates, not BLS data. This site covers U.S. roles and metro areas only. Estimates are informational, not legal or financial advice. Actual salaries and costs vary.</p>
 <p><small><a href="privacy.html">Privacy policy</a> · DRV Staffing</small></p>

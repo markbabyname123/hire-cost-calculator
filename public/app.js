@@ -27,10 +27,12 @@ async function calc() {
   const hr = num("hrh") * num("hrr"), mg = num("mgh") * num("mgr"), ads = num("ads");
   const v1 = daily * num("vd1"), v2 = daily * num("vd2"), fee = Salar * num("fee") / 100;
   const t1 = hr + mg + ads + onb + v1, t2 = fee + mg + onb + v2;
-  $("c1").textContent = fmt(t1); $("c2").textContent = fmt(t2);
-  rowsInto($("break"), [["Item", "In-house", "Recruiter"], ["Agency fee", "-", fmt(fee)], ["HR / recruiter time", fmt(hr), "-"], ["Job ads & tools", fmt(ads), "-"],
+  const c1 = $("c1"), c2 = $("c2"), brk = $("break"), load = $("loadnote");
+  if (c1) c1.textContent = fmt(t1);
+  if (c2) c2.textContent = fmt(t2);
+  if (brk) rowsInto(brk, [["Item", "In-house", "Recruiter"], ["Agency fee", "-", fmt(fee)], ["HR / recruiter time", fmt(hr), "-"], ["Job ads & tools", fmt(ads), "-"],
     ["Manager interview time", fmt(mg), fmt(mg)], ["Onboarding & training", fmt(onb), fmt(onb)], ["Cost of vacancy", fmt(v1), fmt(v2)], ["Total", fmt(t1), fmt(t2)]]);
-  $("loadnote").textContent = "First-year salary plus benefits load is about " + fmt(Salar * (1 + ben)) + ". Hiring costs exclude salary.";
+  if (load) load.textContent = "First-year salary plus benefits load is about " + fmt(Salar * (1 + ben)) + ". Hiring costs exclude salary.";
   summary = `${o.t} in ${label}; pay ${fmt(Salar)}; est. cost in-house ${fmt(t1)}, with recruiter ${fmt(t2)}`;
   document.querySelector("[name=role]").value = o.t;
   document.querySelector("[name=metro]").value = label;
