@@ -8,7 +8,7 @@ import io, os, re, json, zipfile, html, shutil, urllib.request
 from openpyxl import load_workbook
 
 OUT = "public"
-SITE = os.environ.get("SITE_URL") or "https://markbabyname123.github.io/hire-cost-calculator"
+SITE = os.environ.get("SITE_URL") or "https://hirecostcalculator.com"
 PREFIX = ("11", "13", "15", "17", "23", "29", "41", "43")  # management, business, computer, engineering, legal, healthcare, sales, office
 # BLS asks scripts to identify themselves with a contact address.
 UA = {"User-Agent": "hire-cost-calculator/1.0 (wage-site-builder; contact: daniel@drvstaffing.com)"}

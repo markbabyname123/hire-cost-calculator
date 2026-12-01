@@ -2,7 +2,7 @@
 
 Free U.S. static site: BLS OEWS wage data, an editable hiring-cost model, and a "talk to a recruiter" lead form.
 
-Live site: https://markbabyname123.github.io/hire-cost-calculator/
+Live site: https://hirecostcalculator.com/
 
 ## Notes
 - Wage ranges come from the U.S. Bureau of Labor Statistics Occupational Employment and Wage Statistics (OEWS) program.
@@ -13,7 +13,7 @@ Live site: https://markbabyname123.github.io/hire-cost-calculator/
 - A combined data/oesm.zip is also accepted if you pack both workbooks into one archive.
 
 ## Local production build
-    SITE_URL=https://markbabyname123.github.io/hire-cost-calculator python scripts/build_data.py
+    SITE_URL=https://hirecostcalculator.com python scripts/build_data.py
     python -m http.server -d public
 
 ## Local preview with obviously fake sample data (do not publish)

@@ -16,6 +16,6 @@ jobs:
       - run: pip install openpyxl
       - run: python scripts/build_data.py
         env:
-          SITE_URL: https://markbabyname123.github.io/hire-cost-calculator
+          SITE_URL: https://hirecostcalculator.com
       - uses: actions/upload-artifact@v4
         with: {name: public, path: public}

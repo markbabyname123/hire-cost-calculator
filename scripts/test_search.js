@@ -101,13 +101,13 @@ async function runJsdom() {
     function () { return { sendTo: () => {} }; })();
 
   const dom = new JSDOM(html, {
-    url: "https://markbabyname123.github.io/hire-cost-calculator/",
+    url: "https://hirecostcalculator.com/",
     runScripts: "outside-only",
     pretendToBeVisual: true
   });
   const { window } = dom;
   window.fetch = async function (url) {
-    const rel = String(url).replace(/^\.\//, "").replace(/^https:\/\/markbabyname123\.github\.io\/hire-cost-calculator\//, "");
+    const rel = String(url).replace(/^\.\//, "").replace(/^https:\/\/hirecostcalculator\.com\//, "").replace(/^https:\/\/markbabyname123\.github\.io\/hire-cost-calculator\//, "");
     const file = path.join(publicDir, rel);
     if (!fs.existsSync(file)) return { ok: false, status: 404, json: async () => ({}) };
     const body = fs.readFileSync(file, "utf8");
