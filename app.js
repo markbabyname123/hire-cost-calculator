@@ -1,6 +1,6 @@
 const C = window.CONFIG || {}, S = window.HireCostSearch, $ = id => document.getElementById(id);
 const fmt = n => n == null ? "n/a" : "$" + Math.round(n).toLocaleString("en-US") + (n >= 239200 ? "+" : "");
-let occ = [], areas = [], meta = {}, cache = {}, summary = "";
+let occ = [], areas = [], meta = {}, cache = {}, summary = "", calcGen = 0;
 const j = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); };
 const area = async c => cache[c] || (cache[c] = await j("data/area/" + c + ".json"));
 const num = id => +$(id).value || 0;
@@ -13,10 +13,13 @@ function mailtoLead(d) {
     "&body=" + encodeURIComponent((d.message || "") + "\n\n" + (d.name || "") + ", " + (d.company || "") + ", " + (d.phone || "") + "\n" + (d.estimate || ""));
 }
 async function calc() {
+  const gen = ++calcGen;
   const o = occ.find(x => x.t.toLowerCase() === $("role").value.trim().toLowerCase());
   if (!o) return;
   let code = $("area").value, w = (await area(code).catch(() => ({})))[o.c], note = "";
+  if (gen !== calcGen) return;
   if (!w || w[2] == null) { w = (await area("99"))[o.c]; code = "99"; note = "BLS does not publish this role for the selected metro, so national wages are shown."; }
+  if (gen !== calcGen) return;
   if (!w) return;
   $("note").hidden = !note; $("note").textContent = note;
   const label = areas.find(a => a.a === code).t, idx = +$("pos").value, Salar = w[idx] ?? w[2];
@@ -46,10 +49,18 @@ async function init() {
     items: occ, getTitle: o => o.t, filter: S.filterRoles, onSelect: calc,
     emptyMessage: "No matching role", noQueryMessage: "Type a role name to search"
   });
+  const national = () => areas.find(a => a.a === "99") || areas[0];
   S.bindTypeahead({
     input: $("metro"), list: $("metro-list"), empty: $("metro-empty"), button: $("metro-search"),
     items: areas, getTitle: a => a.t, filter: S.filterAreas,
     onSelect: a => { $("area").value = a.a; calc(); },
+    onEmpty: () => {
+      const n = national();
+      if (!n) return;
+      $("area").value = n.a;
+      $("metro").value = n.t;
+      calc();
+    },
     emptyMessage: "No matching metro area", noQueryMessage: "Type a metro area to search"
   });
   const r0 = occ.find(o => o.c === q.get("role")) || occ[0];

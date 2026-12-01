@@ -265,6 +265,7 @@
     const getTitle = opts.getTitle || function (x) { return x.t; };
     const filter = opts.filter;
     const onSelect = opts.onSelect || function () {};
+    const onEmpty = opts.onEmpty;
     const emptyMessage = opts.emptyMessage || "No matches";
     const noQueryMessage = opts.noQueryMessage || "Type to search";
     let results = [];
@@ -335,12 +336,32 @@
       active = -1;
     }
 
+    function commit() {
+      const q = input.value;
+      if (!String(q).trim()) {
+        results = [];
+        close();
+        if (typeof onEmpty === "function") onEmpty();
+        else if (empty) showEmpty(noQueryMessage);
+        return null;
+      }
+      results = filter(q, items);
+      if (!results.length) {
+        showEmpty(emptyMessage);
+        return null;
+      }
+      hideEmpty();
+      select(results[0]);
+      return results[0];
+    }
+
     function run(pickTop) {
       const q = input.value;
       if (!String(q).trim()) {
         results = [];
-        if (pickTop) showEmpty(noQueryMessage);
-        else close();
+        if (pickTop) return commit();
+        close();
+        if (typeof onEmpty === "function") onEmpty();
         return null;
       }
       results = filter(q, items);
@@ -386,13 +407,18 @@
       } else if (e.key === "Enter") {
         e.preventDefault();
         if (!list.hidden && active >= 0 && results[active]) select(results[active]);
-        else run(true);
+        else commit();
       } else if (e.key === "Escape") {
         e.preventDefault();
         close();
       }
     });
-    if (button) button.addEventListener("click", function () { run(true); });
+    if (button) {
+      // Apply on mousedown so a blur from leaving the input cannot swallow the click.
+      button.addEventListener("mousedown", function (e) { e.preventDefault(); commit(); });
+      button.addEventListener("click", function (e) { e.preventDefault(); commit(); });
+    }
+    input.addEventListener("search", function () { commit(); });
     input.addEventListener("focus", function () {
       if (blurTimer) clearTimeout(blurTimer);
       if (String(input.value).trim()) run(false);
@@ -406,6 +432,7 @@
 
     return {
       run: run,
+      commit: commit,
       select: select,
       setSelected: setSelected,
       getSelected: function () { return selected; },
