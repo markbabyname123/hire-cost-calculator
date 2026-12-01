@@ -6,8 +6,25 @@
 <h1>What does it cost to hire, and what should you pay?</h1>
 <p class="mut">Pick a U.S. role and metro area. Salary ranges come from U.S. Bureau of Labor Statistics Occupational Employment and Wage Statistics (OEWS) data. Hiring-cost figures are editable estimates, not BLS data.</p>
 <div id="sample" class="warn" hidden><b>SAMPLE DATA:</b> these numbers are fake placeholders. Run scripts/build_data.py to load real BLS data.</div>
-<label for="role">Role</label><input id="role" list="roles" placeholder="Start typing, e.g. Accountants and Auditors" autocomplete="off"><datalist id="roles"></datalist>
-<label for="area">Metro area</label><select id="area"></select>
+<label for="role">Role</label>
+<div class="typeahead">
+  <div class="ta-row">
+    <input id="role" type="search" placeholder="Search a role, e.g. attorney or Software Developers" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="role-list">
+    <button type="button" id="role-search" class="ta-search">Search</button>
+  </div>
+  <ul id="role-list" class="ta-list" role="listbox" hidden></ul>
+  <p id="role-empty" class="ta-empty" hidden></p>
+</div>
+<label for="metro">Metro area</label>
+<div class="typeahead">
+  <div class="ta-row">
+    <input id="metro" type="search" placeholder="Search a metro area, e.g. New York or Dallas" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="metro-list">
+    <button type="button" id="metro-search" class="ta-search">Search</button>
+  </div>
+  <ul id="metro-list" class="ta-list" role="listbox" hidden></ul>
+  <p id="metro-empty" class="ta-empty" hidden></p>
+</div>
+<input type="hidden" id="area" value="99">
 <label for="pos">Pay position</label><select id="pos"><option value="1">Lower (25th percentile)</option><option value="2" selected>Typical (median)</option><option value="3">Competitive (75th percentile)</option><option value="4">Top of market (90th percentile)</option></select>
 <details class="card"><summary><b>Edit hiring-cost assumptions</b> (not BLS data)</summary><div class="grid">
 <div><label>Agency fee (% of salary)</label><input id="fee" type="number" value="25"></div>
@@ -30,11 +47,11 @@
 <div class="card"><h2 style="margin-top:0">Talk to a recruiter</h2><p class="mut">Hiring for this role? Tell us about it and we will get back to you.</p>
 <form id="lead"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Work email" required>
 <input name="company" placeholder="Company"><input name="phone" placeholder="Phone (optional)"><textarea name="message" rows="3" placeholder="About the role and timeline"></textarea>
-<input name="website" class="hp" tabindex="-1" autocomplete="off"><input type="hidden" name="role"><input type="hidden" name="calc">
-<label style="font-weight:400"><input type="checkbox" required style="width:auto"> I agree to be contacted about this request. See the <a href="privacy.html">privacy policy</a>.</label>
+<input name="website" class="hp" tabindex="-1" autocomplete="off"><input type="hidden" name="role"><input type="hidden" name="metro"><input type="hidden" name="estimate">
+<label style="font-weight:400"><input type="checkbox" name="consent" value="yes" required style="width:auto"> I agree to be contacted about this request. See the <a href="privacy.html">privacy policy</a>.</label>
 <button>Request a call</button><p id="msg"></p></form></div>
 <footer>
 <p><small id="src"></small> Hiring-cost figures are editable estimates, not BLS data. This site covers U.S. roles and metro areas only. Estimates are informational, not legal or financial advice. Actual salaries and costs vary.</p>
 <p><small><a href="privacy.html">Privacy policy</a> · DRV Staffing</small></p>
 </footer>
-</main><script src="config.js"></script><script src="app.js"></script></body></html>
+</main><script src="config.js"></script><script src="search.js"></script><script src="app.js"></script></body></html>

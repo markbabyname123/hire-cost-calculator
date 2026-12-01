@@ -1,3 +1,3 @@
-// FORM_ENDPOINT left empty on purpose: no Formspree/Web3Forms signup. The form uses a mailto fallback to EMAIL.
+// FORM_ENDPOINT posts "Talk to a recruiter" leads through Formspree to EMAIL. If that request fails, the form falls back to mailto.
 // AGENCY_FEE is the default percent (standard agency fee). Visitors can edit it in the calculator.
-window.CONFIG = { FORM_ENDPOINT: "", EMAIL: "daniel@drvstaffing.com", BRAND: "DRV Staffing", AGENCY_FEE: 25 };
+window.CONFIG = { FORM_ENDPOINT: "https://formspree.io/f/xwlogeyq", EMAIL: "daniel@drvstaffing.com", BRAND: "DRV Staffing", AGENCY_FEE: 25 };
