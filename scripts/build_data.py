@@ -223,7 +223,10 @@ def main():
 <link rel="canonical" href="{SITE}/{path}">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="any">
-<link rel="stylesheet" href="../style.css"></head><body><main>
+<link rel="stylesheet" href="../style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XQ51FVG4GR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-XQ51FVG4GR');</script>
+</head><body><main>
 <p><a href="../">&larr; Calculator</a></p><h1>What does it cost to hire {e(t)}?</h1>
 <p>Nationally, the median annual wage for this role is <b>{money(nat[2])}</b>, with the middle half earning between {money(nat[1])} and {money(nat[3])} (25th-75th percentile).</p>
 <p><a class="btn" href="../?role={o['c']}">Estimate your cost to hire {e(t)} &rarr;</a></p>
