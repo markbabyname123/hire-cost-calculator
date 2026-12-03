@@ -116,6 +116,18 @@ Estimates are informational, not legal or financial advice.</small></p>
 
 
 
+def short_metro(n):
+    city, _, st = n.partition(",")
+    return f"{city.split('-')[0].strip()}, {st.strip().split('-')[0]}" if st else city
+
+
+def social(title, desc, url):
+    return (f'<meta property="og:type" content="website"><meta property="og:site_name" content="Cost of Hire & Salary Calculator">'
+            f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
+            f'<meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">'
+            f'<meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">')
+
+
 GROUPS = [
     ("11", "Management"),
     ("13", "Business and financial operations"),
@@ -166,6 +178,8 @@ def main():
     zfs, label = get_zips()
     shutil.rmtree(f"{OUT}/data", ignore_errors=True)
     shutil.rmtree(f"{OUT}/role", ignore_errors=True)
+    shutil.rmtree(f"{OUT}/salary", ignore_errors=True)
+    os.makedirs(f"{OUT}/salary")
     os.makedirs(f"{OUT}/data/area")
     os.makedirs(f"{OUT}/role")
     occs, areas, wages = {}, {}, {}
@@ -217,23 +231,99 @@ def main():
         urls.append(path)
         role_pages.append((o["t"], o["c"], path))
         t = o["t"]
+        top = metros[0] if metros else None
+        year = label.split()[-1]
+        metro_ids = sorted(
+            [a for a, w in wages.items() if a != "99" and o["c"] in w and w[o["c"]][2] and w[o["c"]][6]],
+            key=lambda a: -wages[a][o["c"]][6])[:15]
+        rows2 = []
+        for a in metro_ids:
+            v = wages[a][o["c"]]
+            sp = f"salary/{slug(o['t'])}-in-{slug(short_metro(areas[a]))}-{a}.html"
+            rows2.append((a, areas[a], v, sp))
+            urls.append(sp)
+        rowsh = "".join(
+            f'<tr><td><a href="../{sp}">{e(areas[a])}</a></td><td>{money(v[1])}</td><td>{money(v[2])}</td><td>{money(v[3])}</td></tr>'
+            for a, _n, v, sp in rows2
+        )
+        faq = [
+            (f"What is the median salary for {t} in the United States?",
+             f"The median annual wage for {t} is {money(nat[2])} nationally. The middle half earns between {money(nat[1])} and {money(nat[3])} (BLS OEWS, {label})."),
+        ]
+        if top:
+            faq.append((f"Where do {t} earn the most among the largest U.S. metros?",
+                        "Among the 15 metro areas with the most workers in this role, see the table on this page for 25th percentile, median and 75th percentile wages."))
+        title = f"{t} Salary and Cost to Hire ({year} BLS Data)"
+        desc = f"{t}: median salary {money(nat[2])} nationally, middle half {money(nat[1])} to {money(nat[3])}. Pay by U.S. metro and what it costs to hire, from BLS data."
+        ld = [
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Cost of Hire Calculator", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": f"{t} salary and cost to hire", "item": f"{SITE}/{path}"}]},
+            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]},
+        ]
+        faqh = "".join(f"<h3>{e(q)}</h3><p>{e(ans)}</p>" for q, ans in faq)
         page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What does it cost to hire {e(t)}? Salary and cost-of-hire</title>
-<meta name="description" content="Median {e(t)} salary is {money(nat[2])} nationally. See pay ranges by U.S. metro and estimate your cost to hire.">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}/{path}">
+{social(title, desc, SITE + "/" + path)}
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="any">
+<script type="application/ld+json">{json.dumps(ld, separators=(",", ":"))}</script>
 <link rel="stylesheet" href="../style.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XQ51FVG4GR"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-XQ51FVG4GR');</script>
 </head><body><main>
-<p><a href="../">&larr; Calculator</a></p><h1>What does it cost to hire {e(t)}?</h1>
+<p><a href="../">&larr; Calculator</a></p><h1>{e(t)} salary and cost to hire</h1>
 <p>Nationally, the median annual wage for this role is <b>{money(nat[2])}</b>, with the middle half earning between {money(nat[1])} and {money(nat[3])} (25th-75th percentile).</p>
 <p><a class="btn" href="../?role={o['c']}">Estimate your cost to hire {e(t)} &rarr;</a></p>
 <h2>Annual wages in the largest U.S. metros for this role</h2><div class="tbl"><table><tr><th>Metro area</th><th>25th pct</th><th>Median</th><th>75th pct</th></tr>{rowsh}</table></div>
+<h2>Questions about hiring {e(t)}</h2>{faqh}
 {FOOTER.format(label=e(label), priv="../privacy.html", brand="DRV Staffing")}
 </main></body></html>"""
         open(f"{OUT}/{path}", "w").write(page)
+        for a, nm, v, sp in rows2:
+            sm = short_metro(nm)
+            mt = f"{t} Salary in {sm} ({year} BLS Data)"
+            diff = v[2] - nat[2]
+            cmp_ = "about the same as" if abs(diff) < nat[2] * 0.01 else (f"{abs(diff)/nat[2]*100:.0f}% {'above' if diff > 0 else 'below'}")
+            md = f"{t} in {sm}: median salary {money(v[2])}, middle half {money(v[1])} to {money(v[3])}. Compare with the U.S. median and estimate your cost to hire."
+            faq2 = [
+                (f"What is the median salary for {t} in {sm}?", f"The median annual wage for {t} in the {nm} metro area is {money(v[2])} (BLS OEWS, {label})."),
+                (f"How does {sm} compare with the national median for {t}?", f"The local median of {money(v[2])} is {cmp_} the U.S. median of {money(nat[2])}." if cmp_.startswith("about") is False else f"The local median of {money(v[2])} is {cmp_} the U.S. median of {money(nat[2])}."),
+            ]
+            ld2 = [
+                {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Cost of Hire Calculator", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": f"{t} salary and cost to hire", "item": f"{SITE}/{path}"},
+                    {"@type": "ListItem", "position": 3, "name": f"{t} in {sm}", "item": f"{SITE}/{sp}"}]},
+                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq2]},
+            ]
+            other = "".join(f'<li><a href="../{sp2}">{e(short_metro(n2))}</a></li>' for a2, n2, v2, sp2 in rows2 if a2 != a)
+            emp = f"<p>BLS estimates about {int(v[6]):,} people employed as {e(t)} in this metro area.</p>" if v[6] else ""
+            pg = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(mt)}</title>
+<meta name="description" content="{e(md)}">
+<link rel="canonical" href="{SITE}/{sp}">
+{social(mt, md, SITE + "/" + sp)}
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<script type="application/ld+json">{json.dumps(ld2, separators=(",", ":"))}</script>
+<link rel="stylesheet" href="../style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XQ51FVG4GR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-XQ51FVG4GR');</script>
+</head><body><main>
+<p><a href="../">&larr; Calculator</a> · <a href="../{path}">All {e(t)} pay data</a></p><h1>{e(t)} salary in {e(sm)}</h1>
+<p>In the {e(nm)} metro area, the median annual wage for this role is <b>{money(v[2])}</b>, with the middle half earning between {money(v[1])} and {money(v[3])}. The top 10% earn {money(v[4])} or more and the bottom 10% earn {money(v[0])} or less.</p>
+<p>The U.S. median for {e(t)} is {money(nat[2])}, so this metro area is {cmp_} the national figure.</p>{emp}
+<p><a class="btn" href="../?role={o['c']}&amp;area={a}">Estimate your cost to hire {e(t)} in {e(sm)} &rarr;</a></p>
+<h2>Questions</h2>{"".join(f"<h3>{e(q)}</h3><p>{e(ans)}</p>" for q, ans in faq2)}
+<h2>{e(t)} salary in other large metros</h2><ul class="role-cols">{other}</ul>
+{FOOTER.format(label=e(label), priv="../privacy.html", brand="DRV Staffing")}
+</main></body></html>"""
+            open(f"{OUT}/{sp}", "w").write(pg)
     open(f"{OUT}/sitemap.xml", "w").write(
         "<?xml version='1.0' encoding='UTF-8'?><urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>"
         + "".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls)
@@ -243,7 +333,7 @@ def main():
     patch_home_role_links(role_directory_html(role_pages))
     print(
         f"{label}: {n_rows} source rows read; {len(ol)} occupations, {len(areas)} areas, "
-        f"{sum(len(w) for w in wages.values())} wage records, {len(urls) - 2} role pages"
+        f"{sum(len(w) for w in wages.values())} wage records, {len(urls) - 2} role and metro pages"
     )
 
 
