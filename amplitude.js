@@ -85,7 +85,10 @@
         return;
       }
       if (fresh && hasError()) { ss("del", "amp_su_pending"); return; }
-      if (fresh && successPath()) {
+      // The page right after a submitted sign-up form. Apps may bounce a signed-out /app/ to /login/,
+      // so any landing page other than the sign-up form itself counts (errors are excluded above).
+      var onSignupForm = /^\/(signup|alerts)\/?$/.test(location.pathname);
+      if (fresh && !onSignupForm) {
         ss("del", "amp_su_pending");
         track("Sign Up Completed", { method: "email" });
       }
