@@ -27,3 +27,10 @@ jobs:
           SITE_URL: https://hirecostcalculator.com
       - uses: actions/upload-artifact@v4
         with: {name: public, path: public}
+  keepalive:
+    # Re-enables this schedule so GitHub never switches it off after 60 days without repo activity.
+    runs-on: ubuntu-latest
+    permissions: { actions: write }
+    steps:
+      - run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/update.yml/enable" || true
+        env: { GH_TOKEN: "${{ github.token }}" }
