@@ -6,6 +6,9 @@ name: Rebuild data
 on:
   schedule: [{cron: "0 6 1 * *"}]
   workflow_dispatch:
+permissions:
+  contents: read
+  actions: write   # keepalive
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,6 +16,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: Keepalive (stop GitHub disabling this schedule after 60 idle days)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable" || true
       - run: pip install openpyxl
       - run: python scripts/build_data.py
         env:
