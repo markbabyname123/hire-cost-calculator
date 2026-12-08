@@ -16,7 +16,8 @@
     "landlordopsapp.com": { site: "landlordops", forms: ['form[action="/signup/join"]'], done: [], success: [/^\/login\/?$/], successQuery: /account is ready/i },
     "newbusinessleadalerts.com": { site: "new_business_lead_alerts", forms: ['form[action="/signup/join"]'], done: [], success: [/^\/app\/?$/] },
     "launchedtodayusa.com": { site: "launchedtoday_usa", forms: ['form[action="/signup/join"]'], done: [], success: [/^\/app\/?$/] },
-    "startupjobsusa.com": { site: "startup_jobs_usa", forms: ['form[action="/api/alerts/subscribe"]'], done: [], success: [/^\/alerts\/sent\/?$/] }
+    "startupjobsusa.com": { site: "startup_jobs_usa", forms: ['form[action="/api/alerts/subscribe"]'], done: [], success: [/^\/alerts\/sent\/?$/] },
+    "hirecostcalculator.com": { site: "hire_cost_calculator", forms: [], done: [], success: [] }
   };
   try {
     if (/\.workers\.dev$|\.pages\.dev$|^localhost$|^127\./.test(location.hostname)) return;
