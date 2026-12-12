@@ -331,6 +331,10 @@ def main():
     )
     open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     patch_home_role_links(role_directory_html(role_pages))
+    # Static default result, cost-per-hire benchmarks + FAQ schema on the home page (SEO).
+    import importlib.util, os as _os
+    _sp = importlib.util.spec_from_file_location('prerender_home', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'prerender_home.py'))
+    _m = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_m); _m.OUT = OUT; _m.main()
     print(
         f"{label}: {n_rows} source rows read; {len(ol)} occupations, {len(areas)} areas, "
         f"{sum(len(w) for w in wages.values())} wage records, {len(urls) - 2} role and metro pages"
